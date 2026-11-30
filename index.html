@@ -6578,6 +6578,68 @@ window.productsMultishop = [
                 agregar(window.productsMultishop, 'libreria', { _multiSub: 'libreria' });
                 agregar(window.productsMultishop, 'electronicos', { _multiSub: 'electronico' });
                 try { if (typeof renderProducts === 'function') renderProducts(); } catch(_e) {}
+
+                // 🆕 Subcategorías anidadas creadas desde pedidos.html ("Agregar
+                // Categoría" → "¿Es subcategoría de otra?"): sus productos se
+                // suman a la categoría clásica correspondiente de stock.html,
+                // igual que ya hacen los "agregados" normales de "Cargar
+                // productos" de arriba — mismo helper agregar(), sin inventar
+                // nada nuevo. Multishop, Juguetería e Indumentaria quedan
+                // afuera: Multishop porque ya está excluido de este tipo de
+                // operación en todo el proyecto, y Juguetería/Indumentaria
+                // porque no tienen una sección propia navegable en este
+                // archivo (Juguetería solo existe hoy adentro de Multishop).
+                fetch('https://preciosmayoristasrevendedores.tuweb.workers.dev/api/categorias/listar')
+                    .then(r => r.json())
+                    .then(resListar => {
+                        const todas = (resListar && resListar.ok && Array.isArray(resListar.categorias)) ? resListar.categorias : [];
+                        if (!todas.length) return;
+                        const porCatPadre = id => todas.filter(c => c && c.categoriaPadre === id);
+                        porCatPadre('perfumes').forEach(sub => agregar(window.products, sub.id));
+                        porCatPadre('calzados').forEach(sub => agregar(window.shoes, sub.id));
+                        porCatPadre('lenceria').forEach(sub => agregar(window.productsLenceria, sub.id));
+                        porCatPadre('suplementos').forEach(sub => agregar(window.productsSuplementos, sub.id));
+                        porCatPadre('belleza').forEach(sub => agregar(window.maquillaje, sub.id, { catalogo: 'maquillaje' }));
+                        porCatPadre('bazar').forEach(sub => agregar(window.productsBazar, sub.id, { _bazarSub: 'bazar' }));
+                        porCatPadre('libreria').forEach(sub => { agregar(LIBRERIA_DATA, sub.id); agregar(window.productsLibreria, sub.id); });
+                        try { if (typeof renderProducts === 'function') renderProducts(); } catch(_e) {}
+                    })
+                    .catch(() => {});
+            })
+            .catch(() => {});
+
+        // 🆕 Precio vigente en vivo para el catálogo clásico de stock.html: cada
+        // producto clásico tenía su "precio" tipeado a mano acá y nunca se
+        // enteraba de los cambios hechos desde pedidos.html (ni el % parejo
+        // de "Aumentar precios", ni el costo real nuevo por producto/lista).
+        // Se pisa con el mismo precio mayorista revendedor que ya usan
+        // index.html/mas-categorias.html (PRECIOS_MAYORISTAS_REVENDEDOR,
+        // mismo endpoint /api/products), buscando por nombre exacto — no se
+        // toca "precioOriginal" (precio tachado de referencia, ajeno a esto).
+        fetch('https://preciosmayoristasrevendedores.tuweb.workers.dev/api/products')
+            .then(r => r.json())
+            .then(productos => {
+                if (!Array.isArray(productos)) return;
+                const mapaPrecios = {};
+                productos.forEach(p => {
+                    if (p && p.name && typeof p.price === 'number') {
+                        mapaPrecios[String(p.name).trim().toUpperCase()] = p.price;
+                    }
+                });
+                const pisarPrecios = (arr) => {
+                    if (!arr) return;
+                    arr.forEach(p => {
+                        if (!p || !p.nombre) return;
+                        const nuevo = mapaPrecios[String(p.nombre).trim().toUpperCase()];
+                        if (nuevo != null) p.precio = nuevo;
+                    });
+                };
+                [window.products, window.maquillaje, window.shoes, window.productsLenceria, window.productsSuplementos,
+                 BAZAR_DATA, MELAMINA_DATA, LIBRERIA_DATA, ELECTRONICOS_DATA, JUGUETES_DATA, PELUCHES_DATA, SQUISHY_DATA,
+                 window.productsBazar, window.productsLibreria, window.productsElectronicos, window.productsJugueteria,
+                 window.productsMultishop
+                ].forEach(pisarPrecios);
+                try { if (typeof renderProducts === 'function') renderProducts(); } catch (_e) {}
             })
             .catch(() => {});
 
