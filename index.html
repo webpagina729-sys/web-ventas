@@ -10509,6 +10509,17 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 const result = await firebase.auth().signInWithPopup(provider);
                 const user = result.user;
                 const resPerfil = await fetch(`https://datosderevendedor.tuweb.workers.dev/api/perfil?uid=${encodeURIComponent(user.uid)}`);
+                // 🔧 FIX: antes, CUALQUIER falla al consultar el perfil (un 500
+                // pasajero del servidor, no solo un 404 confirmado de "no existe")
+                // se trataba igual que "la cuenta no existe" y te mandaba al modal
+                // de "Registrarme" — aunque tu cuenta estuviera perfecta en
+                // Firestore. Ahora solo un 404 confirmado se trata como "no
+                // existe"; cualquier otro error muestra un aviso para reintentar,
+                // sin ofrecerte crear una cuenta nueva.
+                if (resPerfil.status !== 404 && !resPerfil.ok) {
+                    toastStock('No pudimos verificar tu cuenta. Revisá tu conexión y tocá de nuevo "Iniciar sesión con Google".');
+                    return;
+                }
                 const existeCuenta = resPerfil.ok;
                 if (!existeCuenta) {
                     // 🔧 FIX: antes, si venía del botón "Iniciar sesión" y la
@@ -10624,6 +10635,13 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                         // de los flujos de Google (finalizeGoogleRegister).
                         window.currentUser = { ...(window.currentUser || {}), uid: user.uid };
                         fetch(`https://datosderevendedor.tuweb.workers.dev/api/perfil?uid=${encodeURIComponent(user.uid)}`).then(function(resPerfil) {
+                            // 🔒 FIX: un error de servidor (no un 404 confirmado)
+                            // no significa que la cuenta no existe — antes esto
+                            // disparaba finalizeGoogleRegister (alta nueva) para
+                            // un usuario que ya tenía cuenta real.
+                            if (resPerfil.status !== 404 && !resPerfil.ok) {
+                                return;
+                            }
                             if (!resPerfil.ok) {
                                 finalizeGoogleRegister(user).catch(function(){});
                             } else {
@@ -10818,6 +10836,12 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 if (userCredential.user) {
                     fetch(`https://datosderevendedor.tuweb.workers.dev/api/perfil?uid=${encodeURIComponent(userCredential.user.uid)}`)
                         .then(resPerfil => {
+                            // 🔒 FIX: un error de servidor (no un 404 confirmado)
+                            // no significa que la cuenta no existe — antes esto
+                            // disparaba crear-cuenta para un usuario que ya
+                            // tenía cuenta real, justo contradiciendo el
+                            // comentario de arriba ("NO regenerar... si ya existe").
+                            if (resPerfil.status !== 404 && !resPerfil.ok) return;
                             if (!resPerfil.ok) {
                                 // Usuario no en la base, crear documento SOLO SI NO EXISTE
                                 // El código se genera UNA SOLA VEZ
@@ -11034,6 +11058,15 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             try {
                 // 🔧 Antes esto leía directo de Firestore desde el navegador.
                 const res = await fetch(`https://datosderevendedor.tuweb.workers.dev/api/perfil?uid=${encodeURIComponent(user.uid)}`);
+                // 🔒 FIX: un error de servidor (no un 404 confirmado) no
+                // significa que no existe el registro — antes esto caía en
+                // el mismo "else" que el caso legacy real, regenerando el
+                // código y reescribiendo el perfil por un simple 500
+                // transitorio.
+                if (res.status !== 404 && !res.ok) {
+                    document.getElementById('profileCode').textContent = 'No se pudo verificar — reintentá';
+                    return;
+                }
                 const data = res.ok ? await res.json() : null;
 
                 if (data && data.ok && data.perfil) {
@@ -11378,8 +11411,17 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
         async function _confirmarCuentaBorradaYCerrarSesion(authUser) {
             await new Promise(r => setTimeout(r, 1800));
             const confirmado = await loadUserDataFromFirestoreWithRetry(authUser.uid, 2, 700);
-            if (confirmado) {
+            if (confirmado && confirmado !== window.PERFIL_ERROR_VERIFICACION) {
                 _initializeUserSessionConDatos(confirmado, authUser);
+                return;
+            }
+            // 🔧 FIX: si lo que volvió fue "no se pudo verificar" (servidor con
+            // error, no un 404 confirmado), NO se cierra la sesión — eso borraría
+            // una sesión válida por un problema pasajero del servidor. Se deja la
+            // sesión como está; se va a volver a intentar solo en la próxima carga
+            // de la página.
+            if (confirmado === window.PERFIL_ERROR_VERIFICACION) {
+                console.warn('No se pudo verificar la cuenta en Firestore (error de servidor) — se mantiene la sesión, se reintentará más tarde.');
                 return;
             }
             console.warn('Cuenta sin documento en Firestore (probablemente eliminada) — cerrando sesión.');
@@ -11392,6 +11434,15 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
         // Reconstruye la interfaz completa del usuario desde los datos cargados
         function initializeUserSession(userData, authUser) {
             if (!authUser) return;
+
+            // 🔧 FIX: si todavía no se pudo verificar el perfil por un error de
+            // servidor (no un 404 confirmado), no se arma una sesión con datos
+            // inventados ni se dispara el cierre de sesión — se deja la sesión
+            // actual tal cual está y se reintenta solo en la próxima carga.
+            if (userData === window.PERFIL_ERROR_VERIFICACION) {
+                console.warn('No se pudo verificar la cuenta en Firestore (error de servidor) — se mantiene la sesión, se reintentará más tarde.');
+                return;
+            }
 
             if (!userData) {
                 _confirmarCuentaBorradaYCerrarSesion(authUser);
@@ -12186,7 +12237,19 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
         }
 
         // SISTEMA DE REINTENTOS — vía Worker (antes iba directo a Firestore desde el navegador)
+        // 🔧 FIX: antes, cuando se agotaban los reintentos por un ERROR del
+        // servidor (ej. 500 sostenido), esta función devolvía `null` — EXACTAMENTE
+        // lo mismo que cuando el servidor confirma con un 404 que la cuenta no
+        // existe. Quien llama a esta función no podía distinguir "confirmé que no
+        // existe" de "no pude confirmar nada, el servidor está fallando", y el
+        // segundo caso terminaba tratado como una cuenta borrada (cerrando la
+        // sesión de alguien cuya cuenta está perfectamente guardada). Ahora, si se
+        // agotan los reintentos SIN haber recibido un 404 confirmado, se devuelve
+        // esta señal especial en vez de `null`, para que cada llamador decida qué
+        // hacer sin arriesgarse a confundir "no existe" con "no se pudo verificar".
+        window.PERFIL_ERROR_VERIFICACION = '__PERFIL_ERROR_VERIFICACION__';
         async function loadUserDataFromFirestoreWithRetry(uid, maxRetries = 3, delayMs = 500) {
+            let huboErrorServidor = false;
             for (let attempt = 1; attempt <= maxRetries; attempt++) {
                 try {
                     const res = await fetch(`https://datosderevendedor.tuweb.workers.dev/api/perfil?uid=${encodeURIComponent(uid)}`);
@@ -12195,12 +12258,13 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                     const data = await res.json();
                     return (data && data.ok) ? data.perfil : null;
                 } catch (error) {
+                    huboErrorServidor = true;
                     if (attempt < maxRetries) {
                         await new Promise(resolve => setTimeout(resolve, delayMs * attempt));
                     }
                 }
             }
-            return null;
+            return huboErrorServidor ? window.PERFIL_ERROR_VERIFICACION : null;
         }
     </script>
 
@@ -12594,6 +12658,11 @@ async function validarCodigoRevendedor() {
                 const turnstileToken = await obtenerTokenTurnstileLogin();
 
                 let usuarioEncontrado = null;
+                // 🔒 FIX: antes cualquier error de servidor/red se trataba
+                // igual que "código no encontrado", mostrando "código
+                // inválido" aunque el código fuera correcto y el problema
+                // fuera del servidor.
+                let huboErrorServidorCodigo = false;
                 try {
                     const res = await fetch('https://datosderevendedor.tuweb.workers.dev/api/login-vendedor', {
                         method: 'POST',
@@ -12605,6 +12674,7 @@ async function validarCodigoRevendedor() {
                         if (data && data.success && data.vendedor) {
                             usuarioEncontrado = data.vendedor;
                         }
+                        // success:false con 200 OK es una confirmación real.
                     } else if (res.status === 429 || res.status === 403) {
                         const data = await res.json().catch(() => ({}));
                         error.textContent = data.error || 'No se pudo validar el código. Intentá de nuevo en unos minutos.';
@@ -12612,10 +12682,19 @@ async function validarCodigoRevendedor() {
                         btnValidar.textContent = textOriginal;
                         btnValidar.disabled = false;
                         return;
+                    } else {
+                        huboErrorServidorCodigo = true;
                     }
-                } catch (_e) { /* se maneja como código no encontrado */ }
+                } catch (_e) {
+                    huboErrorServidorCodigo = true;
+                }
 
-                if (!usuarioEncontrado) {
+                if (!usuarioEncontrado && huboErrorServidorCodigo) {
+                    // No hay ninguna confirmación real de que el código sea
+                    // inválido — fue un error de servidor/red.
+                    error.textContent = 'No pudimos validar tu código (error de conexión). Intentá de nuevo en unos segundos.';
+                    error.classList.add('show');
+                } else if (!usuarioEncontrado) {
                     // Código NO válido
                     error.textContent = 'Código de revendedor inválido. Verifica que sea exacto (sin espacios extras) e intenta de nuevo.';
                     error.classList.add('show');
