@@ -3640,6 +3640,28 @@ function toastStock(msg) {
                     <button class="nicho-button" onclick="abrirModalCodigo('multishop')">Stockearme Acá</button>
                 </div>
             </div>
+
+            <!-- 🆕 NICHO 9: INDUMENTARIA (Remeras Premium brn) -->
+            <div class="nicho-item" data-categoria-original="indumentaria">
+                <div class="nicho-info">
+                    <h3 class="nicho-title">Remeras Premium brn</h3>
+                    <p class="nicho-subtitle">Remeras premium con moldería de hombre y mujer, en distintos colores y talles</p>
+                </div>
+
+                <!-- CARRUSEL CON AUTOPLAY -->
+                <div class="carrusel-container" id="carrusel-container-indumentaria-preview" style="margin: 20px 0;">
+                    <div class="carrusel-wrapper" id="carrusel-wrapper-indumentaria-preview"></div>
+                    <button class="carrusel-nav carrusel-prev" onclick="carruselAnteriorIndumentaria()" title="Anterior">‹</button>
+                    <button class="carrusel-nav carrusel-next" onclick="carruselSiguienteIndumentaria()" title="Siguiente">›</button>
+                    <div class="carrusel-dots" id="carrusel-dots-indumentaria-preview"></div>
+                </div>
+
+                <!-- BADGE + BOTÓN -->
+                <div class="nicho-footer">
+                    <div class="nicho-badge">Monto mínimo: 15 productos</div>
+                    <button class="nicho-button" onclick="abrirModalCodigo('indumentaria')">Stockearme Acá</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -4498,6 +4520,7 @@ function toastStock(msg) {
         const MIN_ORDER_BAZAR = 150000;         // Mínimo en dinero para Bazar
         const MIN_ORDER_LIBRERIA = 150000;      // Mínimo en dinero para Librería
         const MIN_ORDER_MULTISHOP = 250000;     // Mínimo en dinero para Multishop
+        const MIN_ORDER_INDUMENTARIA_QTY = 15;  // 🆕 Mínimo en cantidad para Remeras Premium brn
         
         // Función para obtener el MIN_ORDER según el catálogo actual
         function getMinOrder() {
@@ -5479,6 +5502,66 @@ window.productsSuplementos = SUPLEMENTOS_DATA;
 window.productsSuplementos = window.productsSuplementos.map(p => ({ ...p, precioOriginal: p.precio }));
 
         // ═══════════════════════════════════════════════════════════════════════════
+        // 🆕 CATÁLOGO INDUMENTARIA (Remeras Premium brn) — copiado textual desde
+        // indumentaria.html. Mismos datos, mismo repo de imágenes y misma tabla
+        // de talles por moldería que usa esa página; acá se le agrega carrito
+        // propio (ver más abajo) porque indumentaria.html no tiene carrito, solo
+        // "Compartir producto".
+        // ═══════════════════════════════════════════════════════════════════════════
+const INDUMENTARIA_REPO_BASE = "https://raw.githubusercontent.com/webpagina729-sys/RemerasBerny/main/";
+const INDUMENTARIA_DATA = [
+{ id: 68001, nombre: "A|X Essential", imagen: INDUMENTARIA_REPO_BASE + "essential.png", imagenes: [INDUMENTARIA_REPO_BASE + "essential.png", INDUMENTARIA_REPO_BASE + "essentialdos.png", INDUMENTARIA_REPO_BASE + "essentialtress.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68002, nombre: "Tommy Heritage", imagen: INDUMENTARIA_REPO_BASE + "tommy.png", imagenes: [INDUMENTARIA_REPO_BASE + "tommy.png", INDUMENTARIA_REPO_BASE + "tommydos.png", INDUMENTARIA_REPO_BASE + "tommytres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68003, nombre: "Calvin Klein NYC 1978", imagen: INDUMENTARIA_REPO_BASE + "nyc.png", imagenes: [INDUMENTARIA_REPO_BASE + "nyc.png", INDUMENTARIA_REPO_BASE + "nycdos.png", INDUMENTARIA_REPO_BASE + "nyctres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68004, nombre: "Calvin Klein Icon CK", imagen: INDUMENTARIA_REPO_BASE + "icon.png", imagenes: [INDUMENTARIA_REPO_BASE + "icon.png", INDUMENTARIA_REPO_BASE + "icondos.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68005, nombre: "Tommy Signature Script", imagen: INDUMENTARIA_REPO_BASE + "signature.png", imagenes: [INDUMENTARIA_REPO_BASE + "signature.png", INDUMENTARIA_REPO_BASE + "signaturedos.png", INDUMENTARIA_REPO_BASE + "signaturetres.png", INDUMENTARIA_REPO_BASE + "signaturecuatro.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68006, nombre: "Tommy All American Classics", imagen: INDUMENTARIA_REPO_BASE + "american.png", imagenes: [INDUMENTARIA_REPO_BASE + "american.png", INDUMENTARIA_REPO_BASE + "americandos.png", INDUMENTARIA_REPO_BASE + "americantres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68007, nombre: "Calvin Klein Box Lines", imagen: INDUMENTARIA_REPO_BASE + "box.png", imagenes: [INDUMENTARIA_REPO_BASE + "box.png", INDUMENTARIA_REPO_BASE + "boxdos.png", INDUMENTARIA_REPO_BASE + "boxtres.png", INDUMENTARIA_REPO_BASE + "boxcuatro.png", INDUMENTARIA_REPO_BASE + "boxcinco.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Blanco", "Natural", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Blanco, Natural, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68008, nombre: "Boss Outline Orange", imagen: INDUMENTARIA_REPO_BASE + "orange.png", imagenes: [INDUMENTARIA_REPO_BASE + "orange.png", INDUMENTARIA_REPO_BASE + "orangedos.png", INDUMENTARIA_REPO_BASE + "orangetres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68009, nombre: "A|X Blue Signature", imagen: INDUMENTARIA_REPO_BASE + "blue.png", imagenes: [INDUMENTARIA_REPO_BASE + "blue.png", INDUMENTARIA_REPO_BASE + "bluedos.png", INDUMENTARIA_REPO_BASE + "bluetres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68010, nombre: "Calvin Klein Mini CK", imagen: INDUMENTARIA_REPO_BASE + "ck.png", imagenes: [INDUMENTARIA_REPO_BASE + "ck.png", INDUMENTARIA_REPO_BASE + "ckdos.png", INDUMENTARIA_REPO_BASE + "cktres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68011, nombre: "Amiri Emblem", imagen: INDUMENTARIA_REPO_BASE + "emblem.png", imagenes: [INDUMENTARIA_REPO_BASE + "emblem.png", INDUMENTARIA_REPO_BASE + "emblemdos.png", INDUMENTARIA_REPO_BASE + "emblemtres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Natural", "Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Natural, Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68012, nombre: "Hugo Signature", imagen: INDUMENTARIA_REPO_BASE + "hugo.png", imagenes: [INDUMENTARIA_REPO_BASE + "hugo.png", INDUMENTARIA_REPO_BASE + "hugodos.png", INDUMENTARIA_REPO_BASE + "hugotres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Rojo", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Rojo, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68013, nombre: "Amiri Gold Type", imagen: INDUMENTARIA_REPO_BASE + "gold.png", imagenes: [INDUMENTARIA_REPO_BASE + "gold.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68014, nombre: "Amiri Layered Logo", imagen: INDUMENTARIA_REPO_BASE + "layered.png", imagenes: [INDUMENTARIA_REPO_BASE + "layered.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68015, nombre: "Jordan Flight Varsity", imagen: INDUMENTARIA_REPO_BASE + "varsity.png", imagenes: [INDUMENTARIA_REPO_BASE + "varsity.png", INDUMENTARIA_REPO_BASE + "varsitydos.png", INDUMENTARIA_REPO_BASE + "varsitytres.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Natural"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Natural", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68016, nombre: "Jordan Pink Gothic", imagen: INDUMENTARIA_REPO_BASE + "gothic.png", imagenes: [INDUMENTARIA_REPO_BASE + "gothic.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68017, nombre: "Calvin Klein Jeans Statement", imagen: INDUMENTARIA_REPO_BASE + "statement.png", imagenes: [INDUMENTARIA_REPO_BASE + "statement.png", INDUMENTARIA_REPO_BASE + "statementres.png", INDUMENTARIA_REPO_BASE + "statementcuatro.png", INDUMENTARIA_REPO_BASE + "statementcinco.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Natural", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Natural, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68018, nombre: "Jordan Jump Mini", imagen: INDUMENTARIA_REPO_BASE + "jump.png", imagenes: [INDUMENTARIA_REPO_BASE + "jump.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68019, nombre: "Jordan Club 1984", imagen: INDUMENTARIA_REPO_BASE + "club.png", imagenes: [INDUMENTARIA_REPO_BASE + "club.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68020, nombre: "Jordan Worldwide", imagen: INDUMENTARIA_REPO_BASE + "worldwide.png", imagenes: [INDUMENTARIA_REPO_BASE + "worldwide.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68021, nombre: "Jordan Heritage 1984", imagen: INDUMENTARIA_REPO_BASE + "heritage.png", imagenes: [INDUMENTARIA_REPO_BASE + "heritage.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68022, nombre: "Calvin Klein Strass Logo", imagen: INDUMENTARIA_REPO_BASE + "strass.png", imagenes: [INDUMENTARIA_REPO_BASE + "strass.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Negro", "Natural", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Negro, Natural, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68023, nombre: "Calvin Klein CK Strass", imagen: INDUMENTARIA_REPO_BASE + "calvin.png", imagenes: [INDUMENTARIA_REPO_BASE + "calvin.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Negro", "Natural", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Negro, Natural, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68024, nombre: "Armani Exchange Script", imagen: INDUMENTARIA_REPO_BASE + "script.png", imagenes: [INDUMENTARIA_REPO_BASE + "script.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68025, nombre: "A|X Lines", imagen: INDUMENTARIA_REPO_BASE + "lines.png", imagenes: [INDUMENTARIA_REPO_BASE + "lines.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Rojo", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Rojo, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68026, nombre: "Armani Exchange Vertical", imagen: INDUMENTARIA_REPO_BASE + "armani.png", imagenes: [INDUMENTARIA_REPO_BASE + "armani.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Rojo", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Rojo, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68027, nombre: "Hugo Vertical", imagen: INDUMENTARIA_REPO_BASE + "vertical.png", imagenes: [INDUMENTARIA_REPO_BASE + "vertical.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Natural"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Natural", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68028, nombre: "Jordan Motion", imagen: INDUMENTARIA_REPO_BASE + "motion.png", imagenes: [INDUMENTARIA_REPO_BASE + "motion.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Rojo", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Rojo, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68029, nombre: "Boss Distressed", imagen: INDUMENTARIA_REPO_BASE + "distressed.png", imagenes: [INDUMENTARIA_REPO_BASE + "distressed.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Rojo", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Rojo, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68030, nombre: "Jordan Jumpman", imagen: INDUMENTARIA_REPO_BASE + "jumpman.png", imagenes: [INDUMENTARIA_REPO_BASE + "jumpman.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68031, nombre: "Jordan Motion Lines", imagen: INDUMENTARIA_REPO_BASE + "jordan.png", imagenes: [INDUMENTARIA_REPO_BASE + "jordan.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68032, nombre: "Jordan Jumpman Classic", imagen: INDUMENTARIA_REPO_BASE + "classic.png", imagenes: [INDUMENTARIA_REPO_BASE + "classic.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68033, nombre: "Jordan Side Logo", imagen: INDUMENTARIA_REPO_BASE + "side.png", imagenes: [INDUMENTARIA_REPO_BASE + "side.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68034, nombre: "Jordan Wordmark Sleeve", imagen: INDUMENTARIA_REPO_BASE + "sleeve.png", imagenes: [INDUMENTARIA_REPO_BASE + "sleeve.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Rojo"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Rojo", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68035, nombre: "A|X Grid Logo", imagen: INDUMENTARIA_REPO_BASE + "grid.png", imagenes: [INDUMENTARIA_REPO_BASE + "grid.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Rojo", "Natural"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Rojo, Natural", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68036, nombre: "Boss Graphic Panel", imagen: INDUMENTARIA_REPO_BASE + "panel.png", imagenes: [INDUMENTARIA_REPO_BASE + "panel.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68037, nombre: "Tommy Jeans College", imagen: INDUMENTARIA_REPO_BASE + "college.png", imagenes: [INDUMENTARIA_REPO_BASE + "college.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68038, nombre: "Jordan Wordmark", imagen: INDUMENTARIA_REPO_BASE + "wordmark.png", imagenes: [INDUMENTARIA_REPO_BASE + "wordmark.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68039, nombre: "Jordan Mini Jumpman", imagen: INDUMENTARIA_REPO_BASE + "mini.png", imagenes: [INDUMENTARIA_REPO_BASE + "mini.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco", "Negro"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco, Negro", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+{ id: 68040, nombre: "Jordan Flight Blue", imagen: INDUMENTARIA_REPO_BASE + "flight.png", imagenes: [INDUMENTARIA_REPO_BASE + "flight.png"], precio: 16000, precioCosto: 11500, categoria: "indumentaria", grupo: "indumentaria", subcategoria: "remeras", colores: ["Blanco"], talles: [], caracteristicas: ["Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente.", "Colores disponibles: Blanco", "Talles disponibles: Hombre S/M/L/XL — Mujer XS/S/M/L"], info: "Remera de Algodón peinado 24.1 hombre / Algodón peinado 20.1 Mujer, disponible en moldería de hombre y mujer. Elegí color, moldería, talle y cantidad para armar tu pedido. Todos los modelos están disponibles en ambas opciones, con moldería diferente." },
+];
+window.productsIndumentaria = INDUMENTARIA_DATA;
+window.productsIndumentaria = window.productsIndumentaria.map(p => ({ ...p, precioOriginal: p.precio }));
+
+// 🆕 NUEVO: talles por moldería — todos los productos de Remeras Premium
+// brn comparten la misma grilla de talles, pero el talle disponible
+// depende de si el cliente elige moldería Hombre o Mujer. Se guarda como
+// constante compartida (no por producto) porque es idéntica para los 40
+// productos de esta categoría.
+const INDUMENTARIA_TALLES = { hombre: ["S", "M", "L", "XL"], mujer: ["XS", "S", "M", "L"] };
+
+        // ═══════════════════════════════════════════════════════════════════════════
         // CATÁLOGO BAZAR (copiado textual desde mas-categorias.html)
         // ═══════════════════════════════════════════════════════════════════════════
 const BAZAR_REPO_BASE = "https://raw.githubusercontent.com/webpagina729-sys/Bazar/main/";
@@ -6427,6 +6510,7 @@ window.productsMultishop = [
                 quitar(window.productsElectronicos);
                 quitar(window.productsJugueteria);
                 quitar(window.productsMultishop);
+                quitar(window.productsIndumentaria, 'indumentaria');
                 // Productos cargados desde pedidos.html ("Cargar productos"): se suman al catálogo.
                 const talleCalzado = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44'];
                 function _agregadoVivo(p, cat, a) {
@@ -6637,7 +6721,7 @@ window.productsMultishop = [
                 [window.products, window.maquillaje, window.shoes, window.productsLenceria, window.productsSuplementos,
                  BAZAR_DATA, MELAMINA_DATA, LIBRERIA_DATA, ELECTRONICOS_DATA, JUGUETES_DATA, PELUCHES_DATA, SQUISHY_DATA,
                  window.productsBazar, window.productsLibreria, window.productsElectronicos, window.productsJugueteria,
-                 window.productsMultishop
+                 window.productsMultishop, window.productsIndumentaria
                 ].forEach(pisarPrecios);
                 try { if (typeof renderProducts === 'function') renderProducts(); } catch (_e) {}
             })
@@ -6742,6 +6826,8 @@ window.productsMultishop = [
                 renderLibreriaProducts();
             } else if (window.currentCatalog === 'multishop') {
                 renderMultishopProducts();
+            } else if (window.currentCatalog === 'indumentaria') {
+                renderIndumentariaProducts();
             } else {
                 renderPerfumesProducts();
             }
@@ -7740,6 +7826,337 @@ window.productsMultishop = [
         }
 
         // ═══════════════════════════════════════════════════════════════════════════
+        // 🆕 CATÁLOGO INDUMENTARIA (Remeras Premium brn) — estado, filtros, render y
+        // detalle/carrito. Mismo patrón que Librería arriba (un solo filtro "Todos"),
+        // con el agregado de Color + Moldería (Hombre/Mujer) + Talle (depende de la
+        // moldería elegida) antes de agregar al carrito — mismo carrito compartido
+        // (window.cart) que usan todas las demás categorías de esta página.
+        // ═══════════════════════════════════════════════════════════════════════════
+        window.currentIndumentariaFilter = 'todos';
+        window.currentIndumentariaSort = 'default';
+        window.currentIndumentariaSearch = '';
+        window.indumentariaItemsDisplayed = 6;
+
+        function filterIndumentariaProducts(grupo) {
+            window.currentIndumentariaFilter = grupo;
+            window.indumentariaItemsDisplayed = 6;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (typeof event !== 'undefined' && event.target) event.target.classList.add('active');
+            renderIndumentariaProducts();
+        }
+
+        function searchIndumentariaProducts(searchTerm) {
+            window.currentIndumentariaSearch = searchTerm;
+            window.indumentariaItemsDisplayed = 6;
+            clearTimeout(window.searchIndumentariaTimeout);
+            window.searchIndumentariaTimeout = setTimeout(() => {
+                renderIndumentariaProducts();
+            }, 300);
+        }
+
+        function changeIndumentariaSort(sortValue) {
+            window.currentIndumentariaSort = sortValue;
+            window.indumentariaItemsDisplayed = 6;
+            renderIndumentariaProducts();
+        }
+
+        function renderIndumentariaProducts() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            let filtered = window.productsIndumentaria || [];
+
+            if ((window.currentIndumentariaSearch || '').trim() !== '') {
+                const searchTerm = window.currentIndumentariaSearch.toLowerCase().trim();
+                filtered = filtered.filter(p =>
+                    p.nombre.toLowerCase().includes(searchTerm) ||
+                    (p.caracteristicas || []).some(c => c.toLowerCase().includes(searchTerm)) ||
+                    (p.info || '').toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (window.currentIndumentariaSort === 'price-asc') {
+                filtered = [...filtered].sort((a, b) => a.precio - b.precio);
+            } else if (window.currentIndumentariaSort === 'price-desc') {
+                filtered = [...filtered].sort((a, b) => b.precio - a.precio);
+            }
+
+            let html = '';
+            const displayCount = window.indumentariaItemsDisplayed || 6;
+
+            for (let i = 0; i < displayCount && i < filtered.length; i++) {
+                const p = filtered[i];
+                html += `
+                <div class="product-card">
+                    <div class="product-image" onclick="openZoom('${p.imagen}', true)">
+                        <div class="zoom-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.15em"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                        <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23f5f5f5%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%23999%22%3EProducto%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.nombre}</div>
+                        <div class="product-price">
+                            <div class="price-current">$${p.precio.toLocaleString()}</div>
+                            <div class="price-original">$${(p.precioOriginal || p.precio).toLocaleString()}</div>
+                        </div>
+                        <button class="btn-more" onclick="openDetailsIndumentaria(${p.id})">Ver más</button>
+                    </div>
+                </div>`;
+            }
+
+            grid.innerHTML = html;
+
+            const paginationSection = document.getElementById('pagination-section');
+            if (paginationSection) {
+                paginationSection.style.display = displayCount < filtered.length ? 'flex' : 'none';
+            }
+        }
+
+        // Abre el detalle de un producto de Indumentaria (reutiliza el shell modal de
+        // zapatillas, igual que Lencería/Suplementos/Bazar/Librería/Multishop).
+        function openDetailsIndumentaria(id) {
+            window.currentCatalog = 'indumentaria';
+            const product = (window.productsIndumentaria || []).find(p => p.id === id);
+            if (!product) return;
+
+            window.currentProduct = product;
+            window.selectedVarianteAgregado = null;
+            window.selectedLineasAgregado = {};
+            window.currentProductCatalog = 'indumentaria';
+            window.selectedColorIndumentaria = null;
+            window.selectedMolderiaIndumentaria = 'hombre';
+            window.selectedTalleIndumentaria = null;
+
+            const modal = document.getElementById('modal-details-shoes');
+            const detailsContent = document.getElementById('details-content-shoes');
+            if (!modal || !detailsContent) return;
+
+            let coloresHtml = '';
+            if (product.colores && product.colores.length > 0) {
+                coloresHtml = `
+                    <div class="variant-group">
+                        <label class="variant-group-label">Color disponible:</label>
+                        <div class="variant-row">
+                            ${product.colores.map(color => `
+                                <button type="button" class="size-btn color-btn-indumentaria" onclick="selectColorIndumentaria(this, '${color.replace(/'/g, "\\'")}')">${color}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 🆕 Moldería (Hombre/Mujer): define qué lista de talles se muestra abajo.
+            const molderiaHtml = `
+                <div class="variant-group">
+                    <label class="variant-group-label">Moldería:</label>
+                    <div class="variant-row">
+                        <button type="button" class="size-btn molderia-btn-indumentaria" style="border-color: var(--primary);" onclick="selectMolderiaIndumentaria(this, 'hombre')">Hombre</button>
+                        <button type="button" class="size-btn molderia-btn-indumentaria" onclick="selectMolderiaIndumentaria(this, 'mujer')">Mujer</button>
+                    </div>
+                </div>
+            `;
+
+            const tallesIniciales = INDUMENTARIA_TALLES.hombre || [];
+            const tallesHtml = `
+                <div class="variant-group">
+                    <label class="variant-group-label">Talle disponible:</label>
+                    <div class="variant-row" id="indumentaria-talles-container">
+                        ${tallesIniciales.map(talle => `
+                            <button type="button" class="size-btn talle-btn-indumentaria" onclick="selectTalleIndumentaria(this, '${talle}')">${talle}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            let caracteristicasHtml = '';
+            if (product.caracteristicas && product.caracteristicas.length > 0) {
+                caracteristicasHtml = `
+                    <div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        <p style="margin: 0 0 10px 0; font-weight: 600; color: var(--text);">Características:</p>
+                        <ul style="margin: 0; padding-left: 20px; color: var(--text-light); line-height: 1.6;">
+                            ${product.caracteristicas.map(car => `<li>${car}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            detailsContent.innerHTML = `
+                <div style="width: 100%; display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+                    <div style="width: 100%; margin-bottom: 20px;">
+                        <img src="${product.imagen}" alt="${product.nombre}" style="width: 100%; border-radius: 8px; object-fit: cover;" onerror="this.style.display='none'">
+                    </div>
+                    <div style="width: 100%; display: flex; flex-direction: column; align-items: flex-start;">
+                        <h2 style="margin: 0 0 15px 0; color: var(--text); font-size: 24px; width: 100%;">${product.nombre}</h2>
+
+                        <div style="margin: 20px 0; width: 100%;">
+                            <div style="font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 5px;">$${product.precio.toLocaleString()}</div>
+                            <div style="font-size: 14px; color: var(--text-light); text-decoration: line-through;">$${(product.precioOriginal || product.precio).toLocaleString()}</div>
+                        </div>
+
+                        ${coloresHtml}
+
+                        ${molderiaHtml}
+
+                        ${tallesHtml}
+
+                        ${caracteristicasHtml}
+
+                        ${product._agregado ? _agregadoBloque(product, true) : `<div style="background: var(--gray-light); padding: 15px; border-radius: 8px; margin: 20px 0; width: 100%; text-align: left;">
+                            <p style="margin: 0; color: var(--text); line-height: 1.5;">${product.info || ''}</p>
+                        </div>`}
+
+                        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px; width: 100%;">
+                            <button class="btn-primary" onclick="addToCartIndumentaria(${product.id})" style="width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Agregar Producto</button>
+                            <button class="btn-secondary" onclick="closeDetailsShoes()" style="width: 100%; padding: 12px; background: var(--border); color: var(--text); border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function selectColorIndumentaria(btn, color) {
+            document.querySelectorAll('.color-btn-indumentaria').forEach(b => b.style.borderColor = 'var(--border)');
+            btn.style.borderColor = 'var(--primary)';
+            window.selectedColorIndumentaria = color;
+        }
+
+        // 🆕 Elegir Hombre/Mujer: reinicia el talle elegido (el set de talles válidos
+        // cambió) y vuelve a dibujar el grupo "Talle" con la lista de esa moldería.
+        function selectMolderiaIndumentaria(btn, valor) {
+            window.selectedMolderiaIndumentaria = valor;
+            window.selectedTalleIndumentaria = null;
+            document.querySelectorAll('.molderia-btn-indumentaria').forEach(b => b.style.borderColor = 'var(--border)');
+            if (btn) btn.style.borderColor = 'var(--primary)';
+
+            const cont = document.getElementById('indumentaria-talles-container');
+            const talles = INDUMENTARIA_TALLES[valor] || [];
+            if (cont) {
+                cont.innerHTML = talles.map(talle => `
+                    <button type="button" class="size-btn talle-btn-indumentaria" onclick="selectTalleIndumentaria(this, '${talle}')">${talle}</button>
+                `).join('');
+            }
+        }
+
+        function selectTalleIndumentaria(btn, talle) {
+            document.querySelectorAll('.talle-btn-indumentaria').forEach(b => b.style.borderColor = 'var(--border)');
+            btn.style.borderColor = 'var(--primary)';
+            window.selectedTalleIndumentaria = talle;
+        }
+
+        async function addToCartIndumentaria(productId) {
+            const currentUser = firebase.auth().currentUser;
+            if (!currentUser) {
+                closeDetailsShoes();
+                showSessionRequiredModal();
+                return;
+            }
+
+            window.currentCatalog = 'indumentaria';
+
+            const product = (window.productsIndumentaria || []).find(p => p.id === productId);
+            if (!product) return;
+
+            if (_agregadoVarianteFalta(product)) return;
+
+            const colorSeleccionado = window.selectedColorIndumentaria || null;
+            const molderiaSeleccionada = window.selectedMolderiaIndumentaria || 'hombre';
+            const talleSeleccionado = window.selectedTalleIndumentaria || null;
+
+            if (!(await _puedeAgregarAlCarrito('indumentaria'))) return;
+
+            const existingItem = window.cart.find(item =>
+                getItemCatalog(item) === 'indumentaria' && item.id === productId && (item.variante || null) === _agregadoVarianteSel(product) &&
+                (item.colorIndumentaria || null) === colorSeleccionado &&
+                (item.molderiaIndumentaria || null) === molderiaSeleccionada &&
+                (item.talleIndumentaria || null) === talleSeleccionado
+            );
+
+            if (existingItem) {
+                existingItem.cantidad += 1;
+            } else {
+                window.cart.push({
+                    ...product,
+                    cantidad: 1,
+                    ..._agregadoVarianteItem(product),
+                    colorIndumentaria: colorSeleccionado,
+                    molderiaIndumentaria: molderiaSeleccionada,
+                    talleIndumentaria: talleSeleccionado,
+                    catalogo: 'indumentaria'
+                });
+            }
+
+            updateCartCount();
+            updateCartDisplay();
+            saveCartToFirebase(window.cart);
+
+            closeDetailsShoes();
+            document.getElementById('modal-cart').classList.add('active');
+            window.selectedColorIndumentaria = null;
+            window.selectedMolderiaIndumentaria = 'hombre';
+            window.selectedTalleIndumentaria = null;
+        }
+
+        // Carrusel de la vidriera "Remeras Premium brn" (mismo patrón que Suplementos)
+        function inicializarCarruselIndumentaria() {
+            const productosCarrusel = (window.productsIndumentaria || []).slice(0, 6);
+            const wrapper = document.getElementById('carrusel-wrapper-indumentaria-preview');
+            const dotsContainer = document.getElementById('carrusel-dots-indumentaria-preview');
+
+            if (!wrapper || !dotsContainer) return;
+
+            wrapper.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            productosCarrusel.forEach((producto, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'carrusel-slide';
+                slide.innerHTML = `<img src="${producto.imagen}" alt="${producto.nombre}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f3f4f6%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22%23999%22%3ERemeras%3C/text%3E%3C/svg%3E'">`;
+                wrapper.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = `carrusel-dot ${index === 0 ? 'active' : ''}`;
+                dot.onclick = () => irASlideIndumentaria(index);
+                dotsContainer.appendChild(dot);
+            });
+
+            window.carruselIndexIndumentaria = 0;
+            actualizarCarruselIndumentaria();
+
+            // Nota: el autoplay individual se eliminó; la rotación de este carrusel
+            // la maneja el ciclo central por turnos (ver avanzarCarruselEnTurno /
+            // iniciarAutoDesliz), al que se suma al final de ese bloque.
+        }
+
+        function actualizarCarruselIndumentaria() {
+            const wrapper = document.getElementById('carrusel-wrapper-indumentaria-preview');
+            aplicarEfectoCoverflow(wrapper, window.carruselIndexIndumentaria || 0);
+
+            document.querySelectorAll('#carrusel-dots-indumentaria-preview .carrusel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === window.carruselIndexIndumentaria);
+            });
+        }
+
+        function carruselAnteriorIndumentaria() {
+            const total = (window.productsIndumentaria || []).slice(0, 6).length;
+            if (total === 0) return;
+            window.carruselIndexIndumentaria = ((window.carruselIndexIndumentaria || 0) - 1 + total) % total;
+            actualizarCarruselIndumentaria();
+        }
+
+        function carruselSiguienteIndumentaria() {
+            const total = (window.productsIndumentaria || []).slice(0, 6).length;
+            if (total === 0) return;
+            window.carruselIndexIndumentaria = ((window.carruselIndexIndumentaria || 0) + 1) % total;
+            actualizarCarruselIndumentaria();
+        }
+
+        function irASlideIndumentaria(index) {
+            window.carruselIndexIndumentaria = index;
+            actualizarCarruselIndumentaria();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════════
         // CATÁLOGO MULTISHOP — estado, filtros, render y detalle/carrito
         // ═══════════════════════════════════════════════════════════════════════════
         window.currentMultishopFilter = 'todos';
@@ -7973,6 +8390,8 @@ window.productsMultishop = [
                 loadMoreLibreriaProducts();
             } else if (window.currentCatalog === 'multishop') {
                 loadMoreMultishopProducts();
+            } else if (window.currentCatalog === 'indumentaria') {
+                loadMoreIndumentariaProducts();
             } else {
                 loadMoreProducts();
             }
@@ -8017,6 +8436,16 @@ window.productsMultishop = [
         function loadMoreLibreriaProducts() {
             window.libreriaItemsDisplayed = (window.libreriaItemsDisplayed || 6) + 6;
             renderLibreriaProducts();
+            setTimeout(() => {
+                const grid = document.getElementById('products-grid');
+                if (grid && grid.lastChild) grid.lastChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // 🆕 NUEVO: "Ver más" para Remeras Premium brn (mismo patrón que Librería).
+        function loadMoreIndumentariaProducts() {
+            window.indumentariaItemsDisplayed = (window.indumentariaItemsDisplayed || 6) + 6;
+            renderIndumentariaProducts();
             setTimeout(() => {
                 const grid = document.getElementById('products-grid');
                 if (grid && grid.lastChild) grid.lastChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -8850,7 +9279,8 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             suplementos: 'Salud y Suplementos',
             bazar: 'Bazar',
             libreria: 'Librería',
-            multishop: 'Multishop'
+            multishop: 'Multishop',
+            indumentaria: 'Remeras Premium brn'
         };
         async function _puedeAgregarAlCarrito(nuevaCategoria) {
             if (!window.cart || window.cart.length === 0) return true;
@@ -8888,6 +9318,7 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             const bazarItems = cartItems.filter(item => getItemCatalog(item) === 'bazar');
             const libreriaItems = cartItems.filter(item => getItemCatalog(item) === 'libreria');
             const multishopItems = cartItems.filter(item => getItemCatalog(item) === 'multishop');
+            const indumentariaItems = cartItems.filter(item => getItemCatalog(item) === 'indumentaria');
             const perfumeTotal = perfumeItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
             const shoesQty = shoeItems.reduce((sum, item) => sum + item.cantidad, 0);
             const bellezaTotal = bellezaItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
@@ -8896,6 +9327,7 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             const bazarTotal = bazarItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
             const libreriaTotal = libreriaItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
             const multishopTotal = multishopItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            const indumentariaQty = indumentariaItems.reduce((sum, item) => sum + item.cantidad, 0);
             const missing = [];
 
             if (perfumeItems.length > 0 && perfumeTotal < MIN_ORDER_PERFUMES) {
@@ -8924,6 +9356,10 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             if (multishopItems.length > 0 && multishopTotal < MIN_ORDER_MULTISHOP) {
                 missing.push(`Multishop: faltan $${(MIN_ORDER_MULTISHOP - multishopTotal).toLocaleString()}`);
             }
+            if (indumentariaItems.length > 0 && indumentariaQty < MIN_ORDER_INDUMENTARIA_QTY) {
+                const falta = MIN_ORDER_INDUMENTARIA_QTY - indumentariaQty;
+                missing.push(`Remeras Premium brn: faltan ${falta} ${falta === 1 ? 'producto' : 'productos'}`);
+            }
 
             return {
                 perfumeItems,
@@ -8934,6 +9370,7 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 bazarItems,
                 libreriaItems,
                 multishopItems,
+                indumentariaItems,
                 perfumeTotal,
                 shoesQty,
                 bellezaTotal,
@@ -8942,6 +9379,7 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 bazarTotal,
                 libreriaTotal,
                 multishopTotal,
+                indumentariaQty,
                 missing,
                 isValid: cartItems.length > 0 && missing.length === 0
             };
@@ -9201,10 +9639,14 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
 
             let html = '';
             window.cart.forEach((item, index) => {
-                const talleText = item.talle ? ` - Talle ${item.talle}` : (item.talleLenceria ? ` - Talle ${item.talleLenceria}` : '');
+                // 🆕 Indumentaria (Remeras Premium brn): Color + Moldería + Talle elegidos.
+                const indumentariaText = item.catalogo === 'indumentaria'
+                    ? ` - ${item.colorIndumentaria ? item.colorIndumentaria + ' - ' : ''}${item.molderiaIndumentaria === 'mujer' ? 'Mujer' : 'Hombre'}${item.talleIndumentaria ? ' - Talle ' + item.talleIndumentaria : ''}`
+                    : '';
+                const talleText = item.talle ? ` - Talle ${item.talle}` : (item.talleLenceria ? ` - Talle ${item.talleLenceria}` : indumentariaText);
                 const varianteText = item.variante ? ` - ${item.variante}` : '';
                 const catalog = getItemCatalog(item);
-                const catalogText = catalog === 'calzados' ? 'Calzados' : catalog === 'belleza' ? 'Belleza y Cuidado Personal' : catalog === 'lenceria' ? 'Lencería' : catalog === 'suplementos' ? 'Salud/Suplementos' : catalog === 'bazar' ? 'Bazar' : catalog === 'libreria' ? 'Librería' : catalog === 'multishop' ? 'Multishop' : 'Perfumes';
+                const catalogText = catalog === 'calzados' ? 'Calzados' : catalog === 'belleza' ? 'Belleza y Cuidado Personal' : catalog === 'lenceria' ? 'Lencería' : catalog === 'suplementos' ? 'Salud/Suplementos' : catalog === 'bazar' ? 'Bazar' : catalog === 'libreria' ? 'Librería' : catalog === 'multishop' ? 'Multishop' : catalog === 'indumentaria' ? 'Remeras Premium brn' : 'Perfumes';
                 // Multishop guarda la imagen YA resuelta como URL absoluta en el propio
                 // ítem (ver addToCartMultishop), igual que lenceria/suplementos/bazar/libreria,
                 // así que acá tampoco necesita imgBase.
@@ -12414,7 +12856,8 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             carruselSiguienteSuplementos,
             carruselSiguienteBazar,
             carruselSiguienteLibreria,
-            carruselSiguienteMultishop
+            carruselSiguienteMultishop,
+            carruselSiguienteIndumentaria
         ];
         window.carruselCicloTurno = 0;
         function avanzarCarruselEnTurno() {
@@ -13065,6 +13508,40 @@ async function validarCodigoRevendedor() {
 
                     window.currentMultishopFilter = window.currentMultishopFilter || 'todos';
                     renderMultishopProducts();
+                } else if (window.currentCatalog === 'indumentaria') {
+                    // 🆕 NUEVO: catálogo "Remeras Premium brn" — mismo patrón que
+                    // Librería (un solo filtro "Todos", sin sub-rubros).
+                    if (shoesCategorySection) shoesCategorySection.style.display = 'none';
+                    if (filtersContainer) filtersContainer.classList.remove('hidden');
+                    if (productsContainer) productsContainer.classList.remove('hidden');
+                    if (paginationSection) paginationSection.classList.remove('hidden');
+
+                    const searchInput = document.getElementById('products-search');
+                    if (searchInput) {
+                        searchInput.placeholder = 'Buscar en Remeras Premium brn...';
+                        searchInput.onkeyup = (e) => searchIndumentariaProducts(e.target.value);
+                    }
+
+                    const filterBtns = document.querySelectorAll('.filter-btn');
+                    filterBtns.forEach((btn, idx) => {
+                        btn.classList.toggle('active', idx === 0);
+                        if (idx === 0) {
+                            btn.textContent = 'Todos';
+                            btn.style.display = 'inline-block';
+                            btn.onclick = () => filterIndumentariaProducts('todos');
+                        } else {
+                            btn.style.display = 'none';
+                            btn.onclick = null;
+                        }
+                    });
+
+                    const sortSelect = document.getElementById('sort-select');
+                    if (sortSelect) {
+                        sortSelect.onchange = (e) => changeIndumentariaSort(e.target.value);
+                    }
+
+                    window.currentIndumentariaFilter = window.currentIndumentariaFilter || 'todos';
+                    renderIndumentariaProducts();
                 }
 
                 if (portadaDosSection) portadaDosSection.style.display = 'block';
@@ -13447,12 +13924,13 @@ async function validarCodigoRevendedor() {
                 inicializarCarruselBazar();
                 inicializarCarruselLibreria();
                 inicializarCarruselMultishop();
+                inicializarCarruselIndumentaria();
 
                 // Actualizar vista de nichos
                 actualizarVistaNichos();
                 actualizarBotonesRevend();
                 
-                // Agregar listeners de pausa en hover a los 8 contenedores de
+                // Agregar listeners de pausa en hover a los 9 contenedores de
                 // carrusel (el ciclo de auto-rotación es uno solo y compartido,
                 // así que pausar sobre cualquiera de ellos pausa el ciclo
                 // completo, y al salir se reanuda).
@@ -13464,7 +13942,8 @@ async function validarCodigoRevendedor() {
                     'carrusel-container-suplementos-preview',
                     'carrusel-container-bazar-preview',
                     'carrusel-container-libreria-preview',
-                    'carrusel-container-multishop-preview'
+                    'carrusel-container-multishop-preview',
+                    'carrusel-container-indumentaria-preview'
                 ];
                 let huboContenedorCarrusel = false;
                 idsContenedoresCarrusel.forEach(id => {
