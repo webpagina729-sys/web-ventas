@@ -3402,6 +3402,47 @@ function toastStock(msg) {
   };
 })();
 </script>
+    <!-- 🆕 Guía guiada hacia "Mi Tienda" (ver mostrarGuiaMiTienda() en el script principal) -->
+    <style>
+        #guia-mitienda-overlay { position: fixed; inset: 0; z-index: 99998; pointer-events: none; }
+        #guia-mitienda-spot {
+            position: fixed;
+            border-radius: 10px;
+            border: 2px solid #22a34a;
+            pointer-events: none;
+            transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease;
+            animation: guiaMiTiendaPulso 1.4s ease-in-out infinite;
+        }
+        @keyframes guiaMiTiendaPulso {
+            0%, 100% { box-shadow: 0 0 0 9999px rgba(0,0,0,.72), 0 0 0 0 rgba(34,163,74,.55); }
+            50% { box-shadow: 0 0 0 9999px rgba(0,0,0,.72), 0 0 0 9px rgba(34,163,74,0); }
+        }
+        #guia-mitienda-bubble {
+            position: fixed;
+            max-width: 290px;
+            background: #fff;
+            color: #16181c;
+            border-radius: 12px;
+            padding: 15px 17px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.4);
+            font-size: 13.5px;
+            line-height: 1.5;
+            z-index: 99999;
+            pointer-events: auto;
+        }
+        .guia-mitienda-btn-aceptar {
+            margin-top: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg,#1B7F3D,#22a34a);
+            color: #fff;
+            font-weight: 700;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+    </style>
 </head>
 <body>
 <div id="toast-stock" style="display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--text);color:#fff;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.18);text-align:center;max-width:90vw;white-space:pre-line;"></div>
@@ -3433,7 +3474,7 @@ function toastStock(msg) {
             <span class="ribbon-divider">•</span>
             <button class="ribbon-option" onclick="openStatisticsModal()">Estadísticas</button>
             <span class="ribbon-divider">•</span>
-            <button class="ribbon-option" onclick="openProfileModal()">Perfil</button>
+            <button class="ribbon-option" id="ribbon-perfil-btn" onclick="openProfileModal()">Perfil</button>
             <span class="ribbon-divider">•</span>
             <button class="ribbon-option" onclick="openGuideModal()">Guía rápida</button>
         </div>
@@ -10560,6 +10601,122 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             setTimeout(_procesarColaModales, 2000);
         }
 
+        // ════════════════════════════════════════════════════════════════
+        // 🆕 GUÍA GUIADA HACIA "MI TIENDA" — se dispara (vía encolarModalAutomatico,
+        // ver initializeUserSession) cuando el admin la marcó desde pedidos.html
+        // ("Nuevos Usuarios" → "Notificar"). 4 pasos fijos, siempre en este
+        // orden: resalta "Mi Tienda" → resalta "Perfil" → abre el modal de
+        // Perfil y resalta "copiar código" → cierra el modal y vuelve a
+        // resaltar "Mi Tienda". Al terminar, avisa al servidor (no se repite
+        // en el próximo ingreso) y libera la cola de modales.
+        // ════════════════════════════════════════════════════════════════
+        function _guiaMiTiendaPasos() {
+            return [
+                {
+                    selector: '#header-mitienda-btn',
+                    texto: 'Ingresá con tu código revendedor. Completá tus datos. Configurá tu catálogo y tené tu tienda lista para comenzar a emprender con tu propio negocio.',
+                },
+                {
+                    selector: '#ribbon-perfil-btn',
+                    texto: 'Entrá aquí y copiá tu código de revendedor para iniciar sesión en tu propia tienda.',
+                },
+                {
+                    selector: '#profile-copy-btn',
+                    antes: function () { try { openProfileModal(); } catch (_e) {} },
+                    texto: 'Ahora copiá el código revendedor.',
+                },
+                {
+                    selector: '#header-mitienda-btn',
+                    antes: function () {
+                        try {
+                            var m = document.getElementById('profileModal');
+                            if (m) m.classList.remove('active');
+                        } catch (_e) {}
+                    },
+                    texto: 'Ahora sí, ya copiaste tu código de revendedor. Ingresá a esta opción y luego iniciá sesión con ese código.',
+                },
+            ];
+        }
+
+        function mostrarGuiaMiTienda(uid) {
+            var pasos = _guiaMiTiendaPasos();
+            var overlay = document.getElementById('guia-mitienda-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'guia-mitienda-overlay';
+                overlay.innerHTML = '<div id="guia-mitienda-spot"></div><div id="guia-mitienda-bubble"></div>';
+                document.body.appendChild(overlay);
+            }
+            var i = 0;
+
+            function cerrarGuia() {
+                overlay.remove();
+                fetch('https://datosderevendedor.tuweb.workers.dev/api/guia-mitienda/vista', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: uid }),
+                }).catch(function () {});
+                avanzarColaModales();
+            }
+
+            function siguientePaso() {
+                i++;
+                mostrarPaso();
+            }
+
+            function mostrarPaso() {
+                var paso = pasos[i];
+                if (!paso) { cerrarGuia(); return; }
+                if (typeof paso.antes === 'function') { try { paso.antes(); } catch (_e) {} }
+                _posicionarGuiaPaso(paso, siguientePaso, 0);
+            }
+
+            function _posicionarGuiaPaso(paso, onListo, intento) {
+                var target = document.querySelector(paso.selector);
+                var rect = target ? target.getBoundingClientRect() : null;
+                var visible = rect && rect.width > 0 && rect.height > 0;
+                if (!visible) {
+                    // El "antes" puede estar abriendo un modal de forma asíncrona
+                    // (ej. openProfileModal() hace un fetch) — se reintenta unas
+                    // cuantas veces antes de rendirse. Si nunca aparece (p. ej. no
+                    // existe ese elemento en esta pantalla), se saltea el paso sin
+                    // romper el resto de la guía.
+                    if (intento < 20) { setTimeout(function () { _posicionarGuiaPaso(paso, onListo, intento + 1); }, 150); return; }
+                    onListo();
+                    return;
+                }
+                target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                setTimeout(function () {
+                    var r = target.getBoundingClientRect();
+                    var pad = 6;
+                    var spot = document.getElementById('guia-mitienda-spot');
+                    var bubble = document.getElementById('guia-mitienda-bubble');
+                    if (!spot || !bubble) { onListo(); return; }
+                    spot.style.left = (r.left - pad) + 'px';
+                    spot.style.top = (r.top - pad) + 'px';
+                    spot.style.width = (r.width + pad * 2) + 'px';
+                    spot.style.height = (r.height + pad * 2) + 'px';
+
+                    var vaAbajo = r.top < (window.innerHeight / 2);
+                    bubble.innerHTML = '<div>' + String(paso.texto).replace(/[<>&]/g, function (c) { return c === '<' ? '&lt;' : (c === '>' ? '&gt;' : '&amp;'); }) + '</div>'
+                        + '<button type="button" class="guia-mitienda-btn-aceptar" id="guia-mitienda-aceptar">Aceptar</button>';
+                    var left = Math.max(12, Math.min(window.innerWidth - 312, r.left));
+                    bubble.style.left = left + 'px';
+                    if (vaAbajo) {
+                        bubble.style.top = (r.bottom + 14) + 'px';
+                        bubble.style.bottom = 'auto';
+                    } else {
+                        bubble.style.top = 'auto';
+                        bubble.style.bottom = (window.innerHeight - r.top + 14) + 'px';
+                    }
+                    var btnAceptar = document.getElementById('guia-mitienda-aceptar');
+                    if (btnAceptar) btnAceptar.onclick = onListo;
+                }, 260);
+            }
+
+            mostrarPaso();
+        }
+
         // Arranca (o reinicia) la secuencia completa de avisos automáticos
         // posteriores a un login/registro exitoso: primero "¿Guardar
         // sesión?", y desde ahí se van encadenando los siguientes (guía de
@@ -11988,7 +12145,17 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                         .catch(err => {});
                 }
             }
-            
+
+            // 🆕 Guía guiada hacia "Mi Tienda" (la marca el admin desde
+            // pedidos.html, "Nuevos Usuarios" → "Notificar", cuando pasaron
+            // 24hs sin que el revendedor complete sus datos). Se encola
+            // junto con el resto de los avisos post-login (nunca dos
+            // modales de esta cola a la vez) y, al terminarla, se avisa al
+            // servidor para que no se repita en el próximo ingreso.
+            if (safeUserData && safeUserData.guiaMiTiendaPendiente === true) {
+                encolarModalAutomatico(() => mostrarGuiaMiTienda(authUser.uid));
+            }
+
             // NOTA: el botón de autenticación del header se oculta al iniciar sesión
             // (ver updateUIForAuthentication). Cerrar sesión se hace desde el modal de Perfil.
         }
