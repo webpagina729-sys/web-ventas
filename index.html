@@ -10461,9 +10461,12 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             };
 
             try {
+                const _idTokenLegales = firebase.auth().currentUser ? await firebase.auth().currentUser.getIdToken() : '';
+                const _headersLegales = { 'Content-Type': 'application/json' };
+                if (_idTokenLegales) _headersLegales['Authorization'] = 'Bearer ' + _idTokenLegales;
                 const _resLegales = await fetch('https://legales.tuweb.workers.dev/', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: _headersLegales,
                     body: JSON.stringify(payload)
                 });
                 const _dataLegales = await _resLegales.json().catch(() => null);
