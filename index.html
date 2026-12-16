@@ -3380,7 +3380,7 @@ function toastStock(msg) {
   var REGLAS = {
     'datosderevendedor.tuweb.workers.dev': { ruta: DATOS, soloPost: false },
     'workerwebcliente.tuweb.workers.dev': { ruta: /^\/slug$/, soloPost: true },
-    'combosydescuentos.tuweb.workers.dev': { ruta: /^\/(combo|combo\/toggle|combo\/eliminar|promocion|promocion\/toggle|promocion\/eliminar|slug)$/, soloPost: true }
+    'combosydescuentos.tuweb.workers.dev': { ruta: /^\/(combo|combo\/toggle|combo\/eliminar|combos|promocion|promocion\/toggle|promocion\/eliminar|promociones|slug)$/, soloPost: false }
   };
   var orig = window.fetch.bind(window);
   window.fetch = async function (input, init) {
