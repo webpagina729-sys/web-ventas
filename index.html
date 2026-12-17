@@ -11283,7 +11283,13 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 apellido: document.getElementById('register-apellido').value,
                 fechaNacimiento: document.getElementById('register-fecha-nacimiento').value,
                 email: document.getElementById('register-email').value,
-                password: document.getElementById('register-password').value
+                password: document.getElementById('register-password').value,
+                // 🔒 FIX: se guarda el token para verificarlo de verdad contra
+                // Cloudflare (server-side) recién en finalizeManualRegister,
+                // justo antes de crear el usuario — antes este token solo se
+                // chequeaba acá que no estuviera vacío y después se descartaba
+                // sin verificar nunca contra Cloudflare.
+                turnstileToken: turnstileRegistro
             };
 
             openConsentModal('manual');
@@ -11303,7 +11309,34 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
             setRegisterButtonLoading(true);
             showLoadingOverlay();
 
-            const { nombre, apellido, fechaNacimiento, email, password } = data;
+            const { nombre, apellido, fechaNacimiento, email, password, turnstileToken } = data;
+
+            // 🔒 FIX: verificación REAL contra Cloudflare (server-side) antes de
+            // crear el usuario — antes el token de Turnstile solo se chequeaba
+            // en el navegador que no estuviera vacío (handleManualRegisterSubmit)
+            // y nunca se enviaba a ningún backend, así que cualquiera podía saltear
+            // el desafío anti-bot llamando a esta función directamente.
+            try {
+                const resTurnstile = await fetch('https://workerpagos.tuweb.workers.dev/api/verificar-turnstile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: turnstileToken })
+                });
+                const dataTurnstile = await resTurnstile.json().catch(() => ({ ok: false }));
+                if (!dataTurnstile.ok) {
+                    hideLoadingOverlay();
+                    setRegisterButtonLoading(false);
+                    window.pendingRegisterData = null;
+                    showRegistrationError(new Error('Verificación de seguridad fallida — recargá la página e intentá de nuevo'));
+                    return;
+                }
+            } catch (eTurnstile) {
+                hideLoadingOverlay();
+                setRegisterButtonLoading(false);
+                window.pendingRegisterData = null;
+                showRegistrationError(new Error('No se pudo verificar la seguridad del registro — intentá de nuevo'));
+                return;
+            }
 
             let userCreatedSuccessfully = false;
             let codigoVendedor = '';
@@ -11418,7 +11451,27 @@ async function savePedidoToFirestore(checkout, cartItems, totales) {
                 toastStock('Por favor, completa la verificación de seguridad');
                 return;
             }
-            
+
+            // 🔒 FIX: verificación REAL contra Cloudflare (server-side) antes de
+            // intentar el login — antes este token solo se chequeaba acá que no
+            // estuviera vacío y nunca se enviaba a ningún backend, así que el
+            // desafío anti-bot del login manual no frenaba nada de verdad.
+            try {
+                const resTurnstileLogin = await fetch('https://workerpagos.tuweb.workers.dev/api/verificar-turnstile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: turnstileLogin })
+                });
+                const dataTurnstileLogin = await resTurnstileLogin.json().catch(() => ({ ok: false }));
+                if (!dataTurnstileLogin.ok) {
+                    showLoginError(new Error('Verificación de seguridad fallida — recargá la página e intentá de nuevo'));
+                    return;
+                }
+            } catch (eTurnstileLogin) {
+                showLoginError(new Error('No se pudo verificar la seguridad del login — intentá de nuevo'));
+                return;
+            }
+
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
 
